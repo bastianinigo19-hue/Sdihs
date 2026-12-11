@@ -1,0 +1,795 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SDIHS — Grade 8 TLE</title><style>
+
+/* GENERAL DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    margin: 0;
+    background: #f3f7f4;
+    color: #333;
+}
+
+/* HEADER */
+
+.top-header {
+    background: linear-gradient(135deg, #004d2b, #008f4c);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.top-header h3 {
+    font-size: 27px;
+    margin: 5px 0;
+    letter-spacing: 1px;
+}
+
+.top-header p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 5px;
+}
+
+/* SCHOOL LOGO */
+
+.logo-container {
+    text-align: center;
+    background: white;
+    padding: 15px;
+}
+
+.logo-container img {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 4px solid #00703C;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* NAVIGATION */
+
+.top-nav {
+    background: #006633;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.top-nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 16px 19px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.top-nav button:hover,
+.top-nav button.active {
+    background: #008f4c;
+    border-bottom: 3px solid #b8ffcf;
+}
+
+/* MAIN WRAPPER */
+
+.wrapper {
+    display: flex;
+    min-height: 550px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 230px;
+    background: #ffffff;
+    padding: 15px 0;
+    border-right: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    color: #00703C;
+    padding: 0 18px;
+    font-size: 19px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-left: 4px solid transparent;
+    padding: 15px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #333;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #e2f4e9;
+    color: #006633;
+    border-left: 4px solid #00703C;
+}
+
+/* CONTENT AREA */
+
+.content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+    line-height: 1.8;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content h1 {
+    color: #006633;
+    font-size: 30px;
+}
+
+.content h2 {
+    color: #00703C;
+    border-bottom: 3px solid #00703C;
+    padding-bottom: 8px;
+    font-size: 25px;
+}
+
+.content h3 {
+    color: #006633;
+    margin-top: 25px;
+}
+
+.content p,
+.content li {
+    font-size: 17px;
+}
+
+.content li {
+    margin-bottom: 8px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #00703C;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.13);
+}
+
+.card h3 {
+    color: #00703C;
+    margin: 0 0 10px;
+}
+
+.card p {
+    margin: 0;
+}
+
+/* INFORMATION BOX */
+
+.info-box {
+    background: #e3f5e9;
+    border-left: 5px solid #00703C;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* ACTIVITY BOX */
+
+.activity-box {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 18px 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(135deg, #004d2b, #00703C);
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 15px;
+}
+
+footer p {
+    margin: 6px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 700px) {
+
+    .top-header h3 {
+        font-size: 22px;
+    }
+
+    .top-nav button {
+        flex: 1 1 33.33%;
+        padding: 13px 8px;
+        font-size: 14px;
+    }
+
+    .wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .sidebar button {
+        display: inline-block;
+        width: 49%;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .content {
+        padding: 20px 16px;
+    }
+
+    .content h1 {
+        font-size: 25px;
+    }
+
+    .content h2 {
+        font-size: 22px;
+    }
+
+}
+
+</style></head><body><!-- SCHOOL HEADER --><div class="top-header"><h3>SANTA DOMINGO INTEGRATED HIGH SCHOOL</h3><p>
+GRADE 8 — TECHNOLOGY AND LIVELIHOOD EDUCATION<br>
+INDUSTRIAL ARTS | 3RD QUARTER — WEEK 5
+</p></div><!-- SCHOOL LOGO --><div class="logo-container"><img src="sdihs.jpg" alt="SDIHS School Logo"></div><!-- TOP NAVIGATION --><div class="top-nav"><button onclick="showHome()" class="active">Home</button>
+<button onclick="showGuide()">Guide Card</button>
+<button onclick="showInfo()">Information Sheet</button>
+<button onclick="showActivity()">Activity</button>
+<button onclick="showAssess()">Assessment</button>
+<button onclick="showEnrich()">Enrichment</button>
+<button onclick="showAbout()">About Us</button>
+
+</div><!-- MAIN WRAPPER --><div class="wrapper"><!-- SIDEBAR --><div class="sidebar"><h3>LESSON MENU</h3><button onclick="showPerf()">Performance Standard</button>
+
+<button onclick="showContent()">Content Standard</button>
+
+<button onclick="showComp()">Competencies</button>
+
+<button onclick="showRef()">References</button>
+
+</div><!-- MAIN CONTENT --><div class="content" id="page"><h1>GRADE 8 — TLE INDUSTRIAL ARTS</h1><h2>Simple Diagnostics and Troubleshooting</h2><div class="info-box"><strong>WELCOME TO YOUR LEARNING MODULE!</strong>
+
+<p>
+Explore your learning materials and discover the importance of diagnostics and troubleshooting in Industrial Arts.
+</p></div><div class="dashboard"><div class="card"><h3>📚 Subject</h3><p>Technology and Livelihood Education</p></div><div class="card"><h3>🔧 Specialization</h3><p>Industrial Arts</p></div><div class="card"><h3>📅 Quarter</h3><p>Third Quarter — Week 5</p></div><div class="card"><h3>🎯 Lesson</h3><p>Simple Diagnostics and Troubleshooting</p></div></div><h2>Learning Overview</h2><p>
+This learning module provides essential knowledge and activities about identifying common problems in tools and equipment, understanding their possible causes, and recognizing the importance of proper maintenance and safety.
+</p><h3>How to Use This Module</h3><ol><li>Read the Guide Card to understand the lesson objectives.</li><li>Study the Information Sheet carefully.</li><li>Complete the activities provided.</li><li>Answer the Assessment questions.</li><li>Explore the Enrichment Activities to improve your understanding.</li></ol><div class="info-box"><strong>LEARNING REMINDER:</strong>
+
+<p>
+Always observe safety precautions when working with tools and equipment. Ask your teacher or a qualified adult for assistance when necessary.
+</p></div></div></div><!-- FOOTER --><footer><p><strong>© 2026 — Santa Domingo Integrated High School</strong></p><p>Grade 8 — TLE Industrial Arts</p><p>Developed by:</p><p>Sebastian Iñigo F. Bravo</p><p>Carl J-zon L. Manalo</p><p>Learning Through Knowledge, Skills, and Creativity.</p></footer><!-- JAVASCRIPT --><script>
+
+/* NAVIGATION ACTIVE BUTTON */
+
+function setActive(button) {
+
+document.querySelectorAll(".top-nav button, .sidebar button")
+.forEach(btn => btn.classList.remove("active"));
+
+if (button) {
+button.classList.add("active");
+}
+
+}
+
+/* DISPLAY CONTENT */
+
+function displayContent(content, button) {
+
+let page = document.getElementById("page");
+
+page.style.animation = "none";
+
+page.offsetHeight;
+
+page.style.animation = "fadeIn 0.4s ease";
+
+page.innerHTML = content;
+
+setActive(button);
+
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
+
+}
+
+/* HOME */
+
+function showHome() {
+
+displayContent(
+
+'<h1>GRADE 8 — TLE INDUSTRIAL ARTS</h1>' +
+
+'<h2>Simple Diagnostics and Troubleshooting</h2>' +
+
+'<div class="info-box"><strong>WELCOME TO YOUR LEARNING MODULE!</strong><p>Explore your learning materials and discover the importance of diagnostics and troubleshooting in Industrial Arts.</p></div>' +
+
+'<div class="dashboard">' +
+
+'<div class="card"><h3>📚 Subject</h3><p>Technology and Livelihood Education</p></div>' +
+
+'<div class="card"><h3>🔧 Specialization</h3><p>Industrial Arts</p></div>' +
+
+'<div class="card"><h3>📅 Quarter</h3><p>Third Quarter — Week 5</p></div>' +
+
+'<div class="card"><h3>🎯 Lesson</h3><p>Simple Diagnostics and Troubleshooting</p></div>' +
+
+'</div>' +
+
+'<h2>Learning Overview</h2>' +
+
+'<p>This learning module provides essential knowledge and activities about identifying common problems in tools and equipment, understanding their possible causes, and recognizing the importance of proper maintenance and safety.</p>' +
+
+'<h3>How to Use This Module</h3>' +
+
+'<ol><li>Read the Guide Card.</li><li>Study the Information Sheet.</li><li>Complete the activities.</li><li>Answer the Assessment questions.</li><li>Explore the Enrichment Activities.</li></ol>' +
+
+'<div class="info-box"><strong>LEARNING REMINDER:</strong><p>Always observe safety precautions when working with tools and equipment. Ask your teacher or a qualified adult for assistance when necessary.</p></div>',
+
+document.querySelector(".top-nav button:nth-child(1)")
+
+);
+
+}
+
+/* GUIDE CARD */
+
+function showGuide() {
+
+displayContent(
+
+'<h2>GUIDE CARD</h2>' +
+
+'<h3>Introduction</h3>' +
+
+'<p>We use tools, equipment, and machines every day in our workshop. Sometimes, these things stop working properly. When a machine or tool is not working correctly, it does not mean it is already broken. Many problems can be fixed if we know how to find the cause of the problem. This process is called <strong>diagnostics and troubleshooting</strong>.</p>' +
+
+'<h3>Learning Objectives</h3>' +
+
+'<p>At the end of this lesson, learners should be able to:</p>' +
+
+'<ol>' +
+
+'<li>Define what diagnostics and troubleshooting mean;</li>' +
+
+'<li>Identify common signs and symptoms of equipment malfunction;</li>' +
+
+'<li>Follow the basic steps in diagnosing simple problems;</li>' +
+
+'<li>Observe safety precautions when checking equipment; and</li>' +
+
+'<li>Appreciate the importance of proper maintenance and simple troubleshooting.</li>' +
+
+'</ol>' +
+
+'<div class="info-box"><strong>Remember:</strong><p>Safety should always come first when handling tools and equipment.</p></div>',
+
+document.querySelector(".top-nav button:nth-child(2)")
+
+);
+
+}
+
+/* INFORMATION SHEET */
+
+function showInfo() {
+
+displayContent(
+
+'<h2>INFORMATION SHEET</h2>' +
+
+'<h3>What is Diagnostics?</h3>' +
+
+'<p><strong>Diagnostics</strong> is the process of identifying a problem or determining the cause of a malfunction in a machine, tool, or equipment.</p>' +
+
+'<h3>What is Troubleshooting?</h3>' +
+
+'<p><strong>Troubleshooting</strong> is the systematic process of solving a problem. It is what you do after you have identified the problem — finding a way to fix it.</p>' +
+
+'<h3>Common Symptoms of Equipment Problems</h3>' +
+
+'<div class="activity-box"><strong>1. Will not start</strong><p>No power, loose connection, or faulty switch.</p></div>' +
+
+'<div class="activity-box"><strong>2. Unusual noise</strong><p>Loose parts or lack of lubrication.</p></div>' +
+
+'<div class="activity-box"><strong>3. Overheating</strong><p>Blocked ventilation, overuse, or dirty motor.</p></div>' +
+
+'<div class="activity-box"><strong>4. Shaking or vibration</strong><p>Unstable surface or loose components.</p></div>' +
+
+'<div class="activity-box"><strong>5. Poor performance</strong><p>Dull blades, low power, or dirty filters.</p></div>' +
+
+'<h3>Basic Steps in Simple Diagnostics</h3>' +
+
+'<ol>' +
+
+'<li>Observe the problem.</li>' +
+
+'<li>Check the obvious causes first.</li>' +
+
+'<li>Identify possible causes.</li>' +
+
+'<li>Test one solution at a time with proper supervision.</li>' +
+
+'<li>Verify that the problem is solved.</li>' +
+
+'</ol>' +
+
+'<h3>Safety Precautions</h3>' +
+
+'<ul>' +
+
+'<li>Turn off and unplug equipment before any inspection.</li>' +
+
+'<li>Do not disassemble parts you do not understand.</li>' +
+
+'<li>Never touch exposed electrical components.</li>' +
+
+'<li>Report serious problems to your teacher.</li>' +
+
+'</ul>',
+
+document.querySelector(".top-nav button:nth-child(3)")
+
+);
+
+}
+
+/* ACTIVITY */
+
+function showActivity() {
+
+displayContent(
+
+'<h2>ACTIVITIES</h2>' +
+
+'<div class="activity-box">' +
+
+'<h3>Activity 1 — Identify the Symptom</h3>' +
+
+'<p>Read each situation and identify the symptom and possible cause.</p>' +
+
+'<p><strong>1.</strong> Situation: The electric fan is plugged in but will not spin.</p>' +
+
+'<p>Symptom: ___________________</p>' +
+
+'<p>Possible Cause: ___________________</p>' +
+
+'<br>' +
+
+'<p><strong>2.</strong> Situation: The drill makes a loud grinding noise.</p>' +
+
+'<p>Symptom: ___________________</p>' +
+
+'<p>Possible Cause: ___________________</p>' +
+
+'<br>' +
+
+'<p><strong>3.</strong> Situation: The motor feels very hot after 15 minutes.</p>' +
+
+'<p>Symptom: ___________________</p>' +
+
+'<p>Possible Cause: ___________________</p>' +
+
+'</div>' +
+
+'<div class="activity-box">' +
+
+'<h3>Activity 2 — Arrange the Steps</h3>' +
+
+'<p>Write numbers 1–5 to arrange the steps in the correct order.</p>' +
+
+'<p>___ Verify the problem is solved.</p>' +
+
+'<p>___ Observe the problem.</p>' +
+
+'<p>___ Identify possible causes.</p>' +
+
+'<p>___ Check obvious causes.</p>' +
+
+'<p>___ Test one solution.</p>' +
+
+'</div>',
+
+document.querySelector(".top-nav button:nth-child(4)")
+
+);
+
+}
+
+/* ASSESSMENT */
+
+function showAssess() {
+
+displayContent(
+
+'<h2>ASSESSMENT</h2>' +
+
+'<p>Read each question carefully. Choose the letter of the correct answer.</p>' +
+
+'<div class="activity-box">' +
+
+'<p><strong>1. What is the process of finding the cause of a problem?</strong></p>' +
+
+'<p>A. Repairing<br>B. Diagnostics<br>C. Replacing<br>D. Cleaning</p>' +
+
+'</div>' +
+
+'<div class="activity-box">' +
+
+'<p><strong>2. What should you do before checking electrical equipment?</strong></p>' +
+
+'<p>A. Open it<br>B. Turn off and unplug<br>C. Shake it<br>D. Pour water</p>' +
+
+'</div>' +
+
+'<div class="activity-box">' +
+
+'<p><strong>3. Troubleshooting means:</strong></p>' +
+
+'<p>A. Breaking equipment<br>B. Solving a problem<br>C. Buying new tools<br>D. Throwing things</p>' +
+
+'</div>' +
+
+'<div class="activity-box">' +
+
+'<p><strong>4. Which is NOT a symptom of equipment malfunction?</strong></p>' +
+
+'<p>A. Overheating<br>B. Smooth operation<br>C. Strange noise<br>D. Will not start</p>' +
+
+'</div>' +
+
+'<div class="activity-box">' +
+
+'<p><strong>5. What is the correct order of diagnostics?</strong></p>' +
+
+'<p>A. Observe → Check → Identify → Test → Verify</p>' +
+
+'<p>B. Check → Observe → Verify → Test → Identify</p>' +
+
+'</div>',
+
+document.querySelector(".top-nav button:nth-child(5)")
+
+);
+
+}
+
+/* ENRICHMENT */
+
+function showEnrich() {
+
+displayContent(
+
+'<h2>ENRICHMENT ACTIVITIES</h2>' +
+
+'<div class="info-box"><strong>HOME EQUIPMENT CHECK</strong><p>Apply what you have learned by observing a household appliance together with your parent or guardian.</p></div>' +
+
+'<h3>Instructions</h3>' +
+
+'<p>Find one appliance at home that is not working properly. Do not attempt to repair or open the appliance. Observe it safely and answer the following questions.</p>' +
+
+'<div class="activity-box">' +
+
+'<p><strong>1. What is the equipment?</strong></p>' +
+
+'<p>________________________________</p>' +
+
+'<p><strong>2. What is the symptom?</strong></p>' +
+
+'<p>________________________________</p>' +
+
+'<p><strong>3. What could be the possible cause?</strong></p>' +
+
+'<p>________________________________</p>' +
+
+'<p><strong>4. Did you report the problem to an adult?</strong></p>' +
+
+'<p>Yes / No</p>' +
+
+'<p><strong>5. What safety precaution did you observe?</strong></p>' +
+
+'<p>________________________________</p>' +
+
+'</div>',
+
+document.querySelector(".top-nav button:nth-child(6)")
+
+);
+
+}
+
+/* PERFORMANCE STANDARD */
+
+function showPerf() {
+
+displayContent(
+
+'<h2>PERFORMANCE STANDARD</h2>' +
+
+'<div class="info-box">' +
+
+'<p>The learners shall be able to independently practice simple diagnostics and troubleshooting of common tools and equipment in the workplace according to standard procedures.</p>' +
+
+'</div>',
+
+document.querySelector(".sidebar button:nth-child(1)")
+
+);
+
+}
+
+/* CONTENT STANDARD */
+
+function showContent() {
+
+displayContent(
+
+'<h2>CONTENT STANDARD</h2>' +
+
+'<div class="info-box">' +
+
+'<p>The learners demonstrate an understanding of the principles in performing simple diagnostics and troubleshooting of tools and equipment.</p>' +
+
+'</div>',
+
+document.querySelector(".sidebar button:nth-child(2)")
+
+);
+
+}
+
+/* LEARNING COMPETENCIES */
+
+function showComp() {
+
+displayContent(
+
+'<h2>LEARNING COMPETENCIES</h2>' +
+
+'<p>At the end of the lesson, learners should be able to:</p>' +
+
+'<ol>' +
+
+'<li>Define diagnostics and troubleshooting.</li>' +
+
+'<li>Identify common symptoms of equipment problems.</li>' +
+
+'<li>Follow the steps in simple diagnostics.</li>' +
+
+'<li>Observe safety precautions.</li>' +
+
+'<li>Suggest simple solutions to common problems.</li>' +
+
+'</ol>',
+
+document.querySelector(".sidebar button:nth-child(3)")
+
+);
+
+}
+
+/* REFERENCES */
+
+function showRef() {
+
+displayContent(
+
+'<h2>REFERENCES</h2>' +
+
+'<div class="activity-box">' +
+
+'<p>K to 12 TLE — Industrial Arts Learning Module, Grade 8, Quarter 3.</p>' +
+
+'<p>Technical Education and Skills Development Authority (TESDA) Training Regulations.</p>' +
+
+'<p>Learning materials and instructional resources for Technology and Livelihood Education.</p>' +
+
+'</div>',
+
+document.querySelector(".sidebar button:nth-child(4)")
+
+);
+
+}
+
+/* ABOUT US */
+
+function showAbout() {
+
+displayContent(
+
+'<h2>ABOUT US</h2>' +
+
+'<div class="info-box">' +
+
+'<h3>Developers</h3>' +
+
+'<p><strong>Sebastian Iñigo F. Bravo</strong></p>' +
+
+'<p><strong>Carl J-zon L. Manalo</strong></p>' +
+
+'</div>' +
+
+'<h3>Submitted To</h3>' +
+
+'<p>Santa Domingo Integrated High School</p>' +
+
+'<p>Grade 8 — Technology and Livelihood Education</p>' +
+
+'<h3>Our Purpose</h3>' +
+
+'<p>To provide an interactive and informative learning module that helps students understand the basic concepts of Industrial Arts through technology, creativity, and practical learning.</p>',
+
+document.querySelector(".top-nav button:nth-child(7)")
+
+);
+
+}
+
+</script></body>
+</html>
